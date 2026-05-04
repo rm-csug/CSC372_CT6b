@@ -17,19 +17,31 @@ public class Main {
         students.add(new Student(4, "Chase", "Nashville, TN"));
         students.add(new Student(6, "Emma", "Atlanta, GA"));
 
-        System.out.println("--- Unsorted ---");
-        printList(students);
+        printSection("Unsorted", students);
 
+        // Selection sort demonstrations
         StudentSort.selectionSort(students, new StudentComparator.ByName());
-        System.out.println("\n--- Sorted by Name ---");
-        printList(students);
+        printSection("Selection Sort — by Name", students);
 
         StudentSort.selectionSort(students, new StudentComparator.ByRollno());
-        System.out.println("\n--- Sorted by Roll Number ---");
-        printList(students);
+        printSection("Selection Sort — by Roll Number", students);
+
+        StudentSort.selectionSort(students, new StudentComparator.ByAddress());
+        printSection("Selection Sort — by Address", students);
+
+        // Insertion sort demonstrations
+        StudentSort.insertionSort(students, new StudentComparator.ByName());
+        printSection("Insertion Sort — by Name", students);
+
+        StudentSort.insertionSort(students, new StudentComparator.ByRollno());
+        printSection("Insertion Sort — by Roll Number", students);
+
+        StudentSort.insertionSort(students, new StudentComparator.ByAddress());
+        printSection("Insertion Sort — by Address", students);
     }
 
-    public static void printList(ArrayList<Student> students) {
+    public static void printSection(String heading, ArrayList<Student> students) {
+        System.out.println("\n--- " + heading + " ---");
         for (Student s : students) {
             System.out.println(s);
         }
